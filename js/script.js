@@ -18,9 +18,11 @@ const videoPlayer = document.getElementById("videoPlayer");
 
 let localVideos = []; // Armazena vídeos carregados do banco
 
-// Abrir modal
+// ==========================
+// Funções do Modal
+// ==========================
 function openVideoModal(youtubeId) {
-    videoPlayer.src = `https://www.youtube.com/embed/${youtubeId}`;
+    videoPlayer.src = `https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1`;
     playerModal.style.display = "block";
 }
 
@@ -29,7 +31,9 @@ closeModal.addEventListener("click", () => {
     playerModal.style.display = "none";
 });
 
+// ==========================
 // Extrair ID do YouTube
+// ==========================
 function extrairIdYoutube(url) {
     const regExp = /^.*(youtu\.be\/|v\/|watch\?v=|&v=)([^#&?]*).*/;
     const match = url.match(regExp);
@@ -38,10 +42,12 @@ function extrairIdYoutube(url) {
 
 manualUrl.addEventListener("input", () => {
     const id = extrairIdYoutube(manualUrl.value);
-    if(id) manualUrl.value = id;
+    if (id) manualUrl.value = id;
 });
 
+// ==========================
 // Renderiza vídeos
+// ==========================
 function renderVideos(videos, container) {
     container.innerHTML = videos.length ? videos.map(v => `
         <div class="video-card">
@@ -55,7 +61,9 @@ function renderVideos(videos, container) {
     `).join("") : "<p>Nenhum vídeo encontrado.</p>";
 }
 
+// ==========================
 // Listar vídeos locais
+// ==========================
 async function listarVideosLocais() {
     try {
         const res = await fetch(`${apiBase}/local`);
@@ -68,7 +76,9 @@ async function listarVideosLocais() {
     }
 }
 
+// ==========================
 // Adicionar vídeo manual
+// ==========================
 addVideoBtn.addEventListener("click", async () => {
     const videoId = extrairIdYoutube(manualUrl.value);
     if (!videoId) return alert("ID ou URL inválido");
@@ -98,7 +108,9 @@ addVideoBtn.addEventListener("click", async () => {
     }
 });
 
-// Pesquisar vídeos pelo título (local)
+// ==========================
+// Pesquisar vídeos locais
+// ==========================
 searchBtn.addEventListener("click", () => {
     const q = queryInput.value.trim().toLowerCase();
     if (!q) {
@@ -110,20 +122,25 @@ searchBtn.addEventListener("click", () => {
     renderVideos(filtered, searchResults);
 });
 
+// ==========================
 // Deletar vídeo
+// ==========================
 async function deletarVideo(youTubeId, event) {
     event.stopPropagation();
-    if(!confirm("Deseja realmente deletar este vídeo?")) return;
+    if (!confirm("Deseja realmente deletar este vídeo?")) return;
 
     try {
         const res = await fetch(`${apiBase}/delete/${youTubeId}`, { method: "DELETE" });
-        if(!res.ok) throw new Error("Vídeo não encontrado");
+        if (!res.ok) throw new Error("Vídeo não encontrado");
         listarVideosLocais();
-    } catch(err) {
+    } catch (err) {
         console.error(err);
         alert("Erro ao deletar vídeo.");
     }
 }
 
+// ==========================
+// Inicialização
+// ==========================
 loadLocalBtn.addEventListener("click", listarVideosLocais);
 document.addEventListener("DOMContentLoaded", listarVideosLocais);

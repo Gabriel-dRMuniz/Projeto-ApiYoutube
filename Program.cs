@@ -3,6 +3,8 @@ using Youtube.Context;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
+
 // DbContext
 builder.Services.AddDbContext<YoutubeContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("ConexaoPadrao")));

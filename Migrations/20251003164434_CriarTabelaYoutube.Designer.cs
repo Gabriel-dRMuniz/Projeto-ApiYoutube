@@ -11,7 +11,7 @@ using Youtube.Context;
 namespace Youtube.Migrations
 {
     [DbContext(typeof(YoutubeContext))]
-    [Migration("20251002182731_CriarTabelaYoutube")]
+    [Migration("20251003164434_CriarTabelaYoutube")]
     partial class CriarTabelaYoutube
     {
         /// <inheritdoc />
@@ -19,7 +19,7 @@ namespace Youtube.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.9")
+                .HasAnnotation("ProductVersion", "8.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
