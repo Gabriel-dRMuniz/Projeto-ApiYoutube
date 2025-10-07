@@ -1,5 +1,19 @@
-const apiBase = "http://localhost:5027/api/youtube";
+// ==========================
+// Splash Screen
+// ==========================
+const splash = document.getElementById("splash");
+const mainContent = document.getElementById("mainContent");
+const loadingText = document.getElementById("loadingText");
 
+// ==========================
+// Base da API
+// ==========================
+const apiBase = "http://localhost:5027/api/youtube"; // ajuste conforme sua API
+let localVideos = []; // Armazena vídeos carregados do banco
+
+// ==========================
+// Elementos da página
+// ==========================
 const searchBtn = document.getElementById("searchBtn");
 const queryInput = document.getElementById("query");
 const searchResults = document.getElementById("searchResults");
@@ -15,8 +29,6 @@ const localResults = document.getElementById("localResults");
 const playerModal = document.getElementById("playerModal");
 const closeModal = document.getElementById("closeModal");
 const videoPlayer = document.getElementById("videoPlayer");
-
-let localVideos = []; // Armazena vídeos carregados do banco
 
 // ==========================
 // Funções do Modal
@@ -125,22 +137,51 @@ searchBtn.addEventListener("click", () => {
 // ==========================
 // Deletar vídeo
 // ==========================
-async function deletarVideo(youTubeId, event) {
+function deletarVideo(youTubeId, event) {
     event.stopPropagation();
     if (!confirm("Deseja realmente deletar este vídeo?")) return;
 
-    try {
-        const res = await fetch(`${apiBase}/delete/${youTubeId}`, { method: "DELETE" });
-        if (!res.ok) throw new Error("Vídeo não encontrado");
-        listarVideosLocais();
-    } catch (err) {
-        console.error(err);
-        alert("Erro ao deletar vídeo.");
-    }
+    fetch(`${apiBase}/delete/${youTubeId}`, { method: "DELETE" })
+        .then(res => {
+            if (!res.ok) throw new Error("Vídeo não encontrado");
+            listarVideosLocais();
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Erro ao deletar vídeo.");
+        });
+}
+
+// ==========================
+// Splash Screen
+// ==========================
+function checkAPI() {
+    fetch(`${apiBase}/local`)
+        .then(res => {
+            if(!res.ok) throw new Error("API não respondeu");
+            return res.json();
+        })
+        .then(() => {
+            splash.style.transition = "opacity 0.6s";
+            splash.style.opacity = 0;
+            setTimeout(() => {
+                splash.style.display = "none";
+                mainContent.style.display = "block";
+            }, 600);
+        })
+        .catch(err => {
+            console.error(err);
+            loadingText.textContent = "Erro ao conectar à API. Tentando novamente...";
+            setTimeout(checkAPI, 2000);
+        });
 }
 
 // ==========================
 // Inicialização
 // ==========================
 loadLocalBtn.addEventListener("click", listarVideosLocais);
-document.addEventListener("DOMContentLoaded", listarVideosLocais);
+
+document.addEventListener("DOMContentLoaded", () => {
+    checkAPI();
+    listarVideosLocais();
+});

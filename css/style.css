@@ -1,3 +1,50 @@
+/* ===== Splash ===== */
+#splash {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background-color: #121212;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+  color:#fff;
+}
+
+#splash img {
+  width: 80px;
+  height: 80px;
+}
+
+#splash h1 {
+  margin-top: 10px;
+  font-size:28px;
+}
+
+.spinner {
+  border:5px solid rgba(255,255,255,0.1);
+  border-top:5px solid #cc0000;
+  border-radius:50%;
+  width:50px;
+  height:50px;
+  animation:spin 1s linear infinite;
+  margin:20px auto;
+}
+
+@keyframes spin {
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+
+#splash p {
+  font-size: 16px;
+  color: #ccc;
+}
+
+/* ===== Corpo da página ===== */
 body {
     font-family: Arial, sans-serif;
     background-color: #121212;
@@ -61,7 +108,7 @@ h1, h2 {
     justify-content: center;
 }
 
-/* Vídeos */
+/* ===== Vídeos ===== */
 .videos-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -106,7 +153,7 @@ h1, h2 {
     text-overflow: ellipsis;
 }
 
-/* Botão de deletar */
+/* ===== Botão de deletar ===== */
 .delete-btn {
     position: absolute;
     bottom: 5px;
@@ -128,7 +175,7 @@ h1, h2 {
     background: red;
 }
 
-/* Modal */
+/* ===== Modal ===== */
 .modal {
     display: none;
     position: fixed;
@@ -159,22 +206,6 @@ h1, h2 {
 
 .close:hover {
     color: #fff;
-}
-
-/* Spinner */
-.spinner {
-    border: 4px solid rgba(255, 255, 255, 0.1);
-    border-top: 4px solid #cc0000;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    animation: spin 0.8s linear infinite;
-    margin: 20px auto;
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
 }
 
 #localResults p, #searchResults p {

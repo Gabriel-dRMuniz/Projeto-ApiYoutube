@@ -1,0 +1,47 @@
+/* ===== Splash Screen ===== */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #121212;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.splash-container {
+  text-align: center;
+}
+
+.splash-logo img {
+  width: 80px;
+  height: 80px;
+}
+
+.splash-logo h1 {
+  margin-top: 10px;
+  font-size: 28px;
+  color: #ffffff;
+}
+
+.spinner {
+  border: 5px solid rgba(255,255,255,0.1);
+  border-top: 5px solid #cc0000;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 16px;
+  color: #ccc;
+}

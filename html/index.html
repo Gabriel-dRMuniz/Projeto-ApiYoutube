@@ -3,49 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mini YouTube</title>
+<title>Api YouTube</title>
 <link rel="stylesheet" href="/css/style.css">
 <link rel="icon" href="/Imagens/ytPNG.png">
 </head>
 <body>
-<div class="container">
-    <h1>Mini YouTube</h1>
 
-    <!-- Pesquisa -->
-    <div class="search-box">
-        <input type="text" id="query" placeholder="Pesquisar vídeos...">
-        <button id="searchBtn">Pesquisar</button>
-    </div>
+  <!-- ===== Splash Screen ===== -->
+  <div id="splash">
+    <img src="/Imagens/ytPNG.png" alt="Logo YouTube">
+    <h1>API YouTube</h1>
+    <div class="spinner"></div>
+    <p id="loadingText">Carregando...</p>
+  </div>
 
-    <!-- Adicionar vídeo manual -->
-    <div class="add-video-box">
-        <h2>Adicionar Vídeo Manualmente</h2>
-        <div class="manual-inputs">
-            <input type="text" id="manualTitle" placeholder="Título">
-            <input type="text" id="manualDesc" placeholder="Descrição">
-            <input type="text" id="manualUrl" placeholder="URL ou ID do YouTube">
+  <!-- ===== Conteúdo principal ===== -->
+  <div id="mainContent" style="display:none;">
+    <div class="container">
+        <h1>Api YouTube</h1>
+
+        <!-- Pesquisa -->
+        <div class="search-box">
+            <input type="text" id="query" placeholder="Pesquisar vídeos...">
+            <button id="searchBtn">Pesquisar</button>
         </div>
-        <button id="addVideoBtn">Adicionar Vídeo</button>
-    </div>
 
-    <!-- Resultados da pesquisa -->
-    <h2>Resultados da Pesquisa</h2>
-    <div id="searchResults" class="videos-grid"></div>
+        <!-- Adicionar vídeo manual -->
+        <div class="add-video-box">
+            <h2>Adicionar Vídeo Manualmente</h2>
+            <div class="manual-inputs">
+                <input type="text" id="manualTitle" placeholder="Título">
+                <input type="text" id="manualDesc" placeholder="Descrição">
+                <input type="text" id="manualUrl" placeholder="URL ou ID do YouTube">
+            </div>
+            <button id="addVideoBtn">Adicionar Vídeo</button>
+        </div>
 
-    <!-- Vídeos locais -->
-    <h2>Vídeos Salvos no Banco</h2>
-    <button id="loadLocal">Carregar Vídeos Locais</button>
-    <div id="localResults" class="videos-grid"></div>
+        <!-- Resultados da pesquisa -->
+        <h2>Resultados da Pesquisa</h2>
+        <div id="searchResults" class="videos-grid"></div>
 
-    <!-- Modal -->
-    <div id="playerModal" class="modal">
-        <div class="modal-content">
-            <span id="closeModal" class="close">&times;</span>
-            <iframe id="videoPlayer" width="100%" height="400" frameborder="0" allowfullscreen></iframe>
+        <!-- Vídeos locais -->
+        <h2>Vídeos Salvos no Banco</h2>
+        <button id="loadLocal">Carregar Vídeos Locais</button>
+        <div id="localResults" class="videos-grid"></div>
+
+        <!-- Modal -->
+        <div id="playerModal" class="modal">
+            <div class="modal-content">
+                <span id="closeModal" class="close">&times;</span>
+                <iframe id="videoPlayer" width="100%" height="400" frameborder="0" allowfullscreen></iframe>
+            </div>
         </div>
     </div>
-</div>
+  </div>
 
 <script src="/js/script.js"></script>
+<script>
+  // Splash inteligente
+  const splash = document.getElementById("splash");
+  const mainContent = document.getElementById("mainContent");
+  const loadingText = document.getElementById("loadingText");
+  const apiBase = "http://localhost:5027/api/youtube/local"; // ajuste conforme sua API
+
+  function checkAPI() {
+      fetch(apiBase)
+        .then(res => {
+            if(!res.ok) throw new Error("API não respondeu");
+            return res.json();
+        })
+        .then(() => {
+            // Fade-out da Splash
+            splash.style.transition = "opacity 0.6s";
+            splash.style.opacity = 0;
+            setTimeout(() => {
+                splash.style.display = "none";
+                mainContent.style.display = "block"; // mostra conteúdo principal
+            }, 600);
+        })
+        .catch(err => {
+            console.error(err);
+            loadingText.textContent = "Erro ao conectar à API. Tentando novamente...";
+            setTimeout(checkAPI, 2000);
+        });
+  }
+
+  document.addEventListener("DOMContentLoaded", checkAPI);
+</script>
 </body>
 </html>
